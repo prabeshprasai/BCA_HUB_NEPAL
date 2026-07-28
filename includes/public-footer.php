@@ -24,8 +24,9 @@
 </footer>
 <script src="<?= e($base ?? '') ?>assets/js/main.js"></script>
 <script src="<?= e($base ?? '') ?>assets/js/dark-mode.js"></script>
-<script src="<?= e($base ?? '') ?>assets/js/autocomplete.js"></script>
+
 <script src="<?= e($base ?? '') ?>assets/js/notifications.js"></script>
 <script src="<?= e($base ?? '') ?>assets/js/pwa.js"></script>
 </body>
+
 </html>

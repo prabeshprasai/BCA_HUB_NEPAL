@@ -10,42 +10,26 @@ $pageHeading = 'Explore BCA Resources';
 $pageDescription = 'Explore notes, lab sheets, and past-year questions for all TU BCA semesters.';
 $base = '';
 
-/*
-|--------------------------------------------------------------------------
-| Get filter values
-|--------------------------------------------------------------------------
-*/
+
 
 $resourceType = trim($_GET['type'] ?? '');
 $semester = filter_input(INPUT_GET, 'semester', FILTER_VALIDATE_INT);
 $syllabus = trim($_GET['syllabus'] ?? '');
 $search = trim($_GET['search'] ?? '');
 
-/*
-|--------------------------------------------------------------------------
-| Check logged-in student
-|--------------------------------------------------------------------------
-*/
+
 
 $isStudent =
     isset($_SESSION['user_id']) &&
     ($_SESSION['role'] ?? '') === 'student';
 
-/*
-|--------------------------------------------------------------------------
-| Start SQL query
-|--------------------------------------------------------------------------
-*/
+
 
 $sql = "SELECT resources.*";
 
 $params = [];
 
-/*
-|--------------------------------------------------------------------------
-| Check whether each resource is saved by the logged-in student
-|--------------------------------------------------------------------------
-*/
+
 
 if ($isStudent) {
     $sql .= ",
@@ -60,28 +44,13 @@ if ($isStudent) {
     $params['saved_user_id'] = (int) $_SESSION['user_id'];
 }
 
-/*
-|--------------------------------------------------------------------------
-| Show all published resources
-|--------------------------------------------------------------------------
-*/
+
 
 $sql .= "
     FROM resources
     WHERE status = 'published'
 ";
 
-/*
-|--------------------------------------------------------------------------
-| Resource type filter
-|--------------------------------------------------------------------------
-|
-| Supported values:
-| note
-| lab_sheet
-| past_question
-|
-*/
 
 $allowedTypes = [
     'note',
@@ -94,11 +63,7 @@ if (in_array($resourceType, $allowedTypes, true)) {
     $params['resource_type'] = $resourceType;
 }
 
-/*
-|--------------------------------------------------------------------------
-| Semester filter
-|--------------------------------------------------------------------------
-*/
+
 
 if ($semester !== false && $semester !== null) {
     if ($semester >= 1 && $semester <= 8) {
@@ -107,26 +72,14 @@ if ($semester !== false && $semester !== null) {
     }
 }
 
-/*
-|--------------------------------------------------------------------------
-| Syllabus filter
-|--------------------------------------------------------------------------
-*/
+
 
 if (in_array($syllabus, ['old', 'new'], true)) {
     $sql .= " AND syllabus_version = :syllabus";
     $params['syllabus'] = $syllabus;
 }
 
-/*
-|--------------------------------------------------------------------------
-| Search filter
-|--------------------------------------------------------------------------
-|
-| Unique placeholders are used to prevent:
-| SQLSTATE[HY093]: Invalid parameter number
-|
-*/
+
 
 if ($search !== '') {
     $sql .= "
@@ -148,11 +101,7 @@ if ($search !== '') {
     $params['search_year'] = $searchValue;
 }
 
-/*
-|--------------------------------------------------------------------------
-| Sort resources
-|--------------------------------------------------------------------------
-*/
+
 
 $sql .= "
     ORDER BY
@@ -161,22 +110,13 @@ $sql .= "
         created_at DESC
 ";
 
-/*
-|--------------------------------------------------------------------------
-| Run query
-|--------------------------------------------------------------------------
-*/
+
 
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 
 $resources = $stmt->fetchAll();
 
-/*
-|--------------------------------------------------------------------------
-| Count each resource type
-|--------------------------------------------------------------------------
-*/
 
 $totalResources = count($resources);
 
@@ -198,347 +138,311 @@ foreach ($resources as $resource) {
     }
 }
 
-/*
-|--------------------------------------------------------------------------
-| Load public header
-|--------------------------------------------------------------------------
-*/
+
 
 require __DIR__ . '/includes/public-header.php';
 ?>
 <main>
 
-<section class="page-hero">
-    <div class="container">
+    <section class="page-hero">
+        <div class="container">
 
-        <span class="badge">
-            TU BCA Resource Library
-        </span>
+            <span class="badge">
+                TU BCA Resource Library
+            </span>
 
-        <h1><?= e($pageHeading) ?></h1>
+            <h1><?= e($pageHeading) ?></h1>
 
-        <p><?= e($pageDescription) ?></p>
+            <p><?= e($pageDescription) ?></p>
 
-        <div class="hero-stats">
+            <div class="hero-stats">
 
-            <div class="hero-stat">
-                <strong><?= $totalResources ?></strong>
-                <span>Total Resources</span>
-            </div>
+                <div class="hero-stat">
+                    <strong><?= $totalResources ?></strong>
+                    <span>Total Resources</span>
+                </div>
 
-            <div class="hero-stat">
-                <strong><?= $noteCount ?></strong>
-                <span>Notes</span>
-            </div>
+                <div class="hero-stat">
+                    <strong><?= $noteCount ?></strong>
+                    <span>Notes</span>
+                </div>
 
-            <div class="hero-stat">
-                <strong><?= $labSheetCount ?></strong>
-                <span>Lab Sheets</span>
-            </div>
+                <div class="hero-stat">
+                    <strong><?= $labSheetCount ?></strong>
+                    <span>Lab Sheets</span>
+                </div>
 
-            <div class="hero-stat">
-                <strong><?= $pastQuestionCount ?></strong>
-                <span>Past Questions</span>
+                <div class="hero-stat">
+                    <strong><?= $pastQuestionCount ?></strong>
+                    <span>Past Questions</span>
+                </div>
+
             </div>
 
         </div>
+    </section>
 
-    </div>
-</section>
 
+    <section class="section">
 
-<section class="section">
+        <div class="container">
 
-<div class="container">
+            <form class="filter-bar" method="GET">
 
-<form class="filter-bar" method="GET">
+                <input type="search" name="search" placeholder="Search title, subject or code..."
+                    value="<?= e($search) ?>">
 
-<input
-type="search"
-name="search"
-placeholder="Search title, subject or code..."
-value="<?= e($search) ?>">
+                <select name="type">
 
-<select name="type">
+                    <option value="">All Resources</option>
 
-<option value="">All Resources</option>
+                    <option value="note" <?= $resourceType=='note'?'selected':'' ?>>
+                        Notes
+                    </option>
 
-<option value="note"
-<?= $resourceType=='note'?'selected':'' ?>>
-Notes
-</option>
+                    <option value="lab_sheet" <?= $resourceType=='lab_sheet'?'selected':'' ?>>
+                        Lab Sheets
+                    </option>
 
-<option value="lab_sheet"
-<?= $resourceType=='lab_sheet'?'selected':'' ?>>
-Lab Sheets
-</option>
+                    <option value="past_question" <?= $resourceType=='past_question'?'selected':'' ?>>
+                        Past Questions
+                    </option>
 
-<option value="past_question"
-<?= $resourceType=='past_question'?'selected':'' ?>>
-Past Questions
-</option>
+                </select>
 
-</select>
 
+                <select name="semester">
 
-<select name="semester">
+                    <option value="">All Semesters</option>
 
-<option value="">All Semesters</option>
+                    <?php for($i=1;$i<=8;$i++): ?>
 
-<?php for($i=1;$i<=8;$i++): ?>
+                    <option value="<?= $i ?>" <?= $semester==$i?'selected':'' ?>>
 
-<option
-value="<?= $i ?>"
-<?= $semester==$i?'selected':'' ?>>
+                        Semester <?= $i ?>
 
-Semester <?= $i ?>
+                    </option>
 
-</option>
+                    <?php endfor; ?>
 
-<?php endfor; ?>
+                </select>
 
-</select>
 
+                <select name="syllabus">
 
-<select name="syllabus">
+                    <option value="">All Syllabus</option>
 
-<option value="">All Syllabus</option>
+                    <option value="new" <?= $syllabus=='new'?'selected':'' ?>>
+                        New
+                    </option>
 
-<option
-value="new"
-<?= $syllabus=='new'?'selected':'' ?>>
-New
-</option>
+                    <option value="old" <?= $syllabus=='old'?'selected':'' ?>>
+                        Old
+                    </option>
 
-<option
-value="old"
-<?= $syllabus=='old'?'selected':'' ?>>
-Old
-</option>
+                </select>
 
-</select>
+                <button class="btn btn-primary">
+                    Filter
+                </button>
 
-<button class="btn btn-primary">
-Filter
-</button>
+                <a class="btn btn-light" href="<?= strtok($_SERVER['REQUEST_URI'], '?') ?>">
+                    Reset
+                </a>
 
-<a class="btn btn-light" href="<?= strtok($_SERVER['REQUEST_URI'], '?') ?>">
-    Reset
-</a>
+            </form>
 
-</form>
 
+            <div class="results-row">
 
-<div class="results-row">
+                <strong>
 
-<strong>
+                    <?= count($resources) ?>
 
-<?= count($resources) ?>
+                    resource<?= count($resources)==1 ? '' : 's' ?>
 
-resource<?= count($resources)==1 ? '' : 's' ?>
+                    found
 
-found
+                </strong>
 
-</strong>
+            </div>
 
-</div>
 
+            <?php if(empty($resources)): ?>
 
-<?php if(empty($resources)): ?>
+            <div class="empty-state">
 
-<div class="empty-state">
+                <span>📂</span>
 
-<span>📂</span>
+                <h2>No Resources Found</h2>
 
-<h2>No Resources Found</h2>
+                <p>
 
-<p>
+                    Try another search keyword or change your filters.
 
-Try another search keyword or change your filters.
+                </p>
 
-</p>
+            </div>
 
-</div>
+            <?php else: ?>
 
-<?php else: ?>
+            <div class="resource-grid">
 
-<div class="resource-grid">
+                <?php foreach($resources as $resource): ?>
 
-<?php foreach($resources as $resource): ?>
+                <article class="resource-card">
 
-<article class="resource-card">
+                    <div class="resource-top">
 
-<div class="resource-top">
+                        <span class="type-badge">
 
-<span class="type-badge">
+                            <?= e(resource_label($resource['resource_type'])) ?>
 
-<?= e(resource_label($resource['resource_type'])) ?>
+                        </span>
 
-</span>
+                        <span class="semester-badge">
 
-<span class="semester-badge">
+                            Semester <?= (int)$resource['semester'] ?>
 
-Semester <?= (int)$resource['semester'] ?>
+                        </span>
 
-</span>
+                    </div>
 
-</div>
 
+                    <h3>
 
-<h3>
+                        <?= e($resource['title']) ?>
 
-<?= e($resource['title']) ?>
+                    </h3>
 
-</h3>
 
+                    <p>
 
-<p>
+                        <?= e($resource['description'] ?: 'No description available.') ?>
 
-<?= e($resource['description'] ?: 'No description available.') ?>
+                    </p>
 
-</p>
 
+                    <div class="resource-meta-list">
 
-<div class="resource-meta-list">
+                        <span>
 
-<span>
+                            <?= ucfirst($resource['syllabus_version']) ?>
 
-<?= ucfirst($resource['syllabus_version']) ?>
+                            Syllabus
 
-Syllabus
+                        </span>
 
-</span>
+                        <span>
 
-<span>
+                            <?= e($resource['subject_code']) ?>
 
-<?= e($resource['subject_code']) ?>
+                        </span>
 
-</span>
+                        <?php if(!empty($resource['exam_year'])): ?>
 
-<?php if(!empty($resource['exam_year'])): ?>
+                        <span>
 
-<span>
+                            <?= e($resource['exam_year']) ?>
 
-<?= e($resource['exam_year']) ?>
+                        </span>
 
-</span>
+                        <?php endif; ?>
 
-<?php endif; ?>
+                    </div>
 
-</div>
 
+                    <div class="subject-row">
 
-<div class="subject-row">
+                        Subject :
 
-Subject :
+                        <strong>
 
-<strong>
+                            <?= e($resource['subject_name']) ?>
 
-<?= e($resource['subject_name']) ?>
+                        </strong>
 
-</strong>
+                    </div>
 
-</div>
 
+                    <div class="resource-stats">
 
-<div class="resource-stats">
+                        <span>
 
-<span>
+                            👁 <?= (int)$resource['view_count'] ?>
 
-👁 <?= (int)$resource['view_count'] ?>
+                        </span>
 
-</span>
+                        <span>
 
-<span>
+                            ⬇ <?= (int)$resource['download_count'] ?>
 
-⬇ <?= (int)$resource['download_count'] ?>
+                        </span>
 
-</span>
+                    </div>
 
-</div>
 
+                    <div class="card-actions">
 
-<div class="card-actions">
+                        <a class="btn btn-light" href="resource.php?id=<?= (int)$resource['id'] ?>">
 
-<a
-class="btn btn-light"
-href="resource.php?id=<?= (int)$resource['id'] ?>">
+                            Details & Preview
 
-Details & Preview
+                        </a>
 
-</a>
+                        <a class="btn btn-primary" href="actions/download-resource.php?id=<?= (int)$resource['id'] ?>">
 
-<a
-class="btn btn-primary"
-href="actions/download-resource.php?id=<?= (int)$resource['id'] ?>">
+                            Download
 
-Download
+                        </a>
 
-</a>
+                        <?php if ($isStudent): ?>
 
-<?php if ($isStudent): ?>
+                        <?php if (!empty($resource['is_saved'])): ?>
 
-    <?php if (!empty($resource['is_saved'])): ?>
+                        <form method="POST" action="actions/unsave-resource.php">
 
-        <form method="POST" action="actions/unsave-resource.php">
+                            <input type="hidden" name="resource_id" value="<?= (int) $resource['id'] ?>">
 
-            <input
-                type="hidden"
-                name="resource_id"
-                value="<?= (int) $resource['id'] ?>"
-            >
+                            <input type="hidden" name="return_to" value="../explore-resources.php">
 
-            <input
-                type="hidden"
-                name="return_to"
-                value="../explore-resources.php"
-            >
+                            <button class="btn btn-saved" type="submit">
+                                Saved ✓
+                            </button>
 
-            <button class="btn btn-saved" type="submit">
-                Saved ✓
-            </button>
+                        </form>
 
-        </form>
+                        <?php else: ?>
 
-    <?php else: ?>
+                        <form method="POST" action="actions/save-resource.php">
 
-        <form method="POST" action="actions/save-resource.php">
+                            <input type="hidden" name="resource_id" value="<?= (int) $resource['id'] ?>">
 
-            <input
-                type="hidden"
-                name="resource_id"
-                value="<?= (int) $resource['id'] ?>"
-            >
+                            <input type="hidden" name="return_to" value="../explore-resources.php">
 
-            <input
-                type="hidden"
-                name="return_to"
-                value="../explore-resources.php"
-            >
+                            <button class="btn btn-light" type="submit">
+                                Save
+                            </button>
 
-            <button class="btn btn-light" type="submit">
-                Save
-            </button>
+                        </form>
 
-        </form>
+                        <?php endif; ?>
 
-    <?php endif; ?>
+                        <?php endif; ?>
 
-<?php endif; ?>
+                    </div>
 
-</div>
+                </article>
 
-</article>
+                <?php endforeach; ?>
 
-<?php endforeach; ?>
+            </div>
 
-</div>
+            <?php endif; ?>
 
-<?php endif; ?>
+        </div>
 
-</div>
-
-</section>
+    </section>
 
 </main>
 
