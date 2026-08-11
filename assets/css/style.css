@@ -1016,3 +1016,550 @@ html[data-theme="dark"] .theme-floating-button {
     height: 60vh;
   }
 }
+
+
+
+html[data-theme="dark"] {
+  --dark: #f8fafc;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #334155;
+  --soft: #111827;
+  --white: #1e293b;
+}
+
+
+/* =========================
+   BODY / MAIN
+========================= */
+
+html[data-theme="dark"] body {
+  background: #0b1120 !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] main {
+  background: #0b1120 !important;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+html[data-theme="dark"] .site-header {
+  background: #1e293b !important;
+  border-bottom-color: #334155 !important;
+}
+
+html[data-theme="dark"] .brand strong {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .brand small {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .main-nav a {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .main-nav a:hover {
+  color: #60a5fa !important;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+html[data-theme="dark"] .hero {
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(37, 99, 235, 0.18),
+      transparent 35%
+    ),
+    #0b1120 !important;
+}
+
+html[data-theme="dark"] .hero h1 {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .hero-copy p {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .hero-trust strong {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .hero-trust span {
+  color: #94a3b8 !important;
+}
+
+
+/* =========================
+   PAGE HERO
+========================= */
+
+html[data-theme="dark"] .page-hero {
+  background: #111827 !important;
+}
+
+html[data-theme="dark"] .page-hero h1 {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .page-hero p {
+  color: #94a3b8 !important;
+}
+
+
+/* =========================
+   GENERAL SECTIONS
+========================= */
+
+html[data-theme="dark"] .section {
+  background: #0b1120;
+}
+
+html[data-theme="dark"] .soft-bg {
+  background: #111827 !important;
+}
+
+html[data-theme="dark"] .section-heading h2 {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .section-heading p {
+  color: #94a3b8 !important;
+}
+
+
+/* =========================
+   CATEGORY / RESOURCE CARDS
+========================= */
+
+html[data-theme="dark"] .category-card,
+html[data-theme="dark"] .resource-card {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .category-card h3,
+html[data-theme="dark"] .resource-card h3 {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .category-card p,
+html[data-theme="dark"] .resource-card p {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .category-card strong {
+  color: #60a5fa !important;
+}
+
+
+/* =========================
+   RESOURCE META
+========================= */
+
+html[data-theme="dark"] .resource-bottom,
+html[data-theme="dark"] .subject-row {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .resource-bottom a {
+  color: #60a5fa !important;
+}
+
+html[data-theme="dark"] .resource-meta-list span {
+  background: #0f172a !important;
+  color: #cbd5e1 !important;
+}
+
+
+/* =========================
+   BADGES
+========================= */
+
+html[data-theme="dark"] .badge,
+html[data-theme="dark"] .type-badge {
+  background: rgba(37, 99, 235, 0.18) !important;
+  color: #60a5fa !important;
+}
+
+html[data-theme="dark"] .semester-badge {
+  background: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .important-badge {
+  background: rgba(220, 38, 38, 0.18) !important;
+  color: #f87171 !important;
+}
+
+
+/* =========================
+   DASHBOARD PREVIEW
+========================= */
+
+html[data-theme="dark"] .dashboard-preview {
+  background: #1e293b !important;
+  border-color: #475569 !important;
+}
+
+html[data-theme="dark"] .preview-top {
+  border-color: #475569 !important;
+}
+
+html[data-theme="dark"] .preview-top strong {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .preview-top small {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .preview-cards > div {
+  background: #0f172a !important;
+}
+
+html[data-theme="dark"] .preview-cards strong {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .preview-cards span,
+html[data-theme="dark"] .preview-cards small {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .preview-list > div {
+  background: #1e293b !important;
+  border-color: #475569 !important;
+}
+
+html[data-theme="dark"] .preview-list strong {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .preview-list small {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .preview-list p {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .float-pill {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #475569 !important;
+}
+
+
+/* =========================
+   FORMS
+========================= */
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: #111827 !important;
+  color: #ffffff !important;
+  border-color: #475569 !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #64748b !important;
+}
+
+
+/* =========================
+   FILTER BAR
+========================= */
+
+html[data-theme="dark"] .filter-bar {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+html[data-theme="dark"] .btn-light {
+  background: #334155 !important;
+  color: #ffffff !important;
+  border-color: #475569 !important;
+}
+
+html[data-theme="dark"] .btn-outline {
+  background: transparent !important;
+  color: #60a5fa !important;
+  border-color: #3b82f6 !important;
+}
+
+
+/* =========================
+   NOTICE PAGE
+========================= */
+
+html[data-theme="dark"] .notice-card {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .notice-card h2 {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .notice-card p {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .notice-card small {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .notice-card.important {
+   background: #1e293b !important;
+}
+
+
+/* =========================
+   TOOL / COVER / GPA
+========================= */
+
+html[data-theme="dark"] .tool-card,
+html[data-theme="dark"] .calculator-shell {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .tool-card h2,
+html[data-theme="dark"] .calculator-heading h2 {
+  color: #ffffff !important;
+}
+
+
+/* =========================
+   CALCULATOR
+========================= */
+
+html[data-theme="dark"] .calculator-result > div {
+  background: #111827 !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .calculator-result .main-result {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+
+/* =========================
+   ADMIN PANELS
+========================= */
+
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .admin-grid > div {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+
+/* =========================
+   TABLES
+========================= */
+
+html[data-theme="dark"] table {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] th {
+  background: #111827 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] td {
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+
+/* =========================
+   NOTIFICATIONS
+========================= */
+
+html[data-theme="dark"] .notification-panel {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #475569 !important;
+}
+
+html[data-theme="dark"] .notification-panel a {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .notification-panel a:hover {
+  background: #334155 !important;
+}
+
+
+/* =========================
+   COMMUNITY / CHART
+========================= */
+
+html[data-theme="dark"] .community-grid > *,
+html[data-theme="dark"] .chart-grid article {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+
+/* =========================
+   PDF PREVIEW
+========================= */
+
+html[data-theme="dark"] .pdf-preview {
+  background: #111827 !important;
+}
+
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+html[data-theme="dark"] .empty-state {
+  border-color: #475569 !important;
+}
+
+html[data-theme="dark"] .empty-state h2 {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .empty-state p {
+  color: #94a3b8 !important;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+html[data-theme="dark"] .site-footer {
+  background: #020617 !important;
+}
+
+html[data-theme="dark"] .footer-brand strong,
+html[data-theme="dark"] .footer-grid h4 {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .footer-grid p,
+html[data-theme="dark"] .footer-grid a {
+  color: #94a3b8 !important;
+}
+
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+@media (max-width: 1000px) {
+
+  html[data-theme="dark"] .main-nav.open {
+    background: #1e293b !important;
+    border-bottom-color: #334155 !important;
+  }
+
+}
+
+
+/* =========================================================
+   COVER PAGE MUST ALWAYS REMAIN WHITE
+========================================================= */
+
+html[data-theme="dark"] .cover-preview {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="dark"] .cover-preview h1,
+html[data-theme="dark"] .cover-preview h2,
+html[data-theme="dark"] .cover-preview strong {
+  color: #0f172a !important;
+}
+
+html[data-theme="dark"] .cover-preview h3,
+html[data-theme="dark"] .cover-preview span,
+html[data-theme="dark"] .cover-preview small {
+  color: #64748b !important;
+}
+
+
+/* =========================================
+   ADMIN ACTIVITY PAGE - DARK MODE
+========================================= */
+
+html[data-theme="dark"] body {
+    background: #0b1120 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .dashboard-main {
+    background: #0b1120 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .dashboard-main > a {
+    color: #60a5fa !important;
+}
+
+html[data-theme="dark"] .dashboard-section {
+    background: #111827 !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .dashboard-section h1 {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .dashboard-table {
+    background: #111827 !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .table-row {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .table-row:hover {
+    background: #263449 !important;
+}
+
+html[data-theme="dark"] .table-main strong {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .table-main small {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .table-row > span {
+    color: #94a3b8 !important;
+}
