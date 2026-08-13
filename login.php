@@ -69,6 +69,9 @@ require __DIR__ . '/includes/auth-header.php';
                 </div>
 
                 <button class="auth-button" type="submit">Login</button>
+                <p class="auth-switch">
+                    <a href="forgot-password.php">Forgot your password?</a>
+                </p>
             </form>
 
             <p class="auth-switch">No account yet? <a href="register.php">Create one</a></p>

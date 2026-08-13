@@ -206,6 +206,7 @@ textarea {
 }
 .stat-icon.green {
   background: #f0fdf4;
+
 }
 .stats-grid strong,
 .stats-grid small {
@@ -490,7 +491,7 @@ html[data-theme="dark"] .dashboard-section,
 html[data-theme="dark"] .stats-grid article,
 html[data-theme="dark"] .user-chip {
   background: #1e293b;
-  color: var(--text);
+  color: #b6c0ce;
 }
 html[data-theme="dark"] .admin-form input,
 html[data-theme="dark"] .admin-form select,
